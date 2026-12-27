@@ -1,12 +1,13 @@
 package net.adam85w.ddd.boundedcontextcanvas.api.confluence;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import net.adam85w.ddd.boundedcontextcanvas.api.ErrorResponse;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.resttestclient.TestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.*;
 
@@ -14,6 +15,7 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureTestRestTemplate
 public class ConfluenceControllerTests {
 
     private final String ENDPOINT = "/api/bounded-context-canvas/confluence";
